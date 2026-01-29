@@ -7,6 +7,10 @@ import StopButtonLink from "@/components/stop-button-link";
 import ConfirmationLink from "@/components/confirmation-link";
 import Dialogs from "@/components/dialogs";
 import Defer from "@/components/defer";
+import { initTheme } from "@/components/themes/manager";
+
+// Initialize theme system first
+initTheme();
 
 Dropdowns.init();
 CommandPalette.init();

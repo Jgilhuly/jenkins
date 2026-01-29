@@ -1,0 +1,80 @@
+#!/usr/bin/env groovy
+
+/*
+ * Simple demo Jenkinsfile for local Jenkins demonstrations
+ * This creates visible builds with stages, output, and artifacts
+ */
+
+pipeline {
+    agent any
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out code...'
+                sh '''
+                    echo "Repository: jenkins-demo"
+                    echo "Branch: main"
+                    echo "Commit: $(date +%Y%m%d-%H%M%S)"
+                '''
+                sh 'echo "Build #${BUILD_NUMBER}" > build-info.txt'
+                sh 'echo "Build started at: $(date)" >> build-info.txt'
+            }
+        }
+        
+        stage('Build') {
+            steps {
+                echo 'Building project...'
+                sh '''
+                    echo "Compiling source files..."
+                    echo "Processing dependencies..."
+                    sleep 2
+                    echo "Build completed successfully!"
+                    echo "Build artifacts generated"
+                '''
+                sh 'echo "Build completed at: $(date)" >> build-info.txt'
+            }
+        }
+        
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+                sh '''
+                    echo "Running unit tests..."
+                    echo "✓ Test suite 1: PASSED (15 tests)"
+                    echo "✓ Test suite 2: PASSED (12 tests)"
+                    echo "✓ Test suite 3: PASSED (15 tests)"
+                    echo ""
+                    echo "Total tests passed: 42"
+                    echo "Total tests failed: 0"
+                    echo "Test coverage: 87%"
+                '''
+                sh 'echo "Tests: 42 passed, 0 failed" >> build-info.txt'
+            }
+        }
+        
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application...'
+                sh '''
+                    echo "Preparing deployment package..."
+                    echo "Deploying to staging environment..."
+                    sleep 1
+                    echo "Deployment successful!"
+                    echo "Application available at: https://demo.example.com"
+                '''
+                sh 'echo "Deployed at: $(date)" >> build-info.txt'
+            }
+        }
+    }
+    
+    post {
+        success {
+            echo 'Build completed successfully!'
+            archiveArtifacts 'build-info.txt'
+        }
+        always {
+            echo 'Build finished. Check console output for details.'
+        }
+    }
+}

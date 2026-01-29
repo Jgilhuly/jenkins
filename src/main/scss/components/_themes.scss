@@ -1,0 +1,121 @@
+@use "../abstracts/theme";
+
+// Dark theme
+:root[data-theme="dark"] {
+  // Background colors
+  --background: oklch(20% 0.02 250);
+  --card-background: oklch(25% 0.02 250);
+
+  // Text colors
+  --text-color: oklch(95% 0.01 250);
+  --text-color-secondary: oklch(70% 0.01 250);
+  --black: oklch(95% 0.01 250);
+  --secondary: oklch(70% 0.01 250);
+
+  // Border colors
+  --jenkins-border-color: oklch(40% 0.02 250);
+  --jenkins-border-color--subtle: oklch(30% 0.02 250);
+
+  // Header
+  --header-background: var(--background);
+  --header-border: var(--jenkins-border-color);
+
+  // Cards
+  --card-background: oklch(25% 0.02 250);
+  --card-border-color: var(--jenkins-border-color);
+
+  // Buttons
+  --button-background: oklch(from var(--text-color-secondary) l c h / 0.15);
+  --button-background--hover: oklch(from var(--text-color-secondary) l c h / 0.25);
+  --button-background--active: oklch(from var(--text-color-secondary) l c h / 0.35);
+
+  // Inputs
+  --input-color: oklch(25% 0.02 250);
+  --input-border: oklch(40% 0.02 250);
+  --input-border-hover: oklch(50% 0.02 250);
+
+  // Tables
+  --table-background: oklch(22% 0.02 250);
+  --table-body-background: var(--background);
+
+  // Links
+  --link-color: oklch(70% 0.2 256.91);
+
+  // Dialogs
+  --dialog-background: oklch(25% 0.02 250);
+
+  // Tooltips and dropdowns
+  --tooltip-color: var(--text-color);
+  --dropdown-backdrop-filter: contrast(1.2) saturate(1.5) blur(20px);
+}
+
+// High contrast theme
+:root[data-theme="high-contrast"] {
+  // Background colors
+  --background: oklch(10% 0 0);
+  --card-background: oklch(15% 0 0);
+
+  // Text colors
+  --text-color: oklch(100% 0 0);
+  --text-color-secondary: oklch(85% 0 0);
+  --black: oklch(100% 0 0);
+  --secondary: oklch(85% 0 0);
+
+  // Border colors - high contrast
+  --jenkins-border-color: oklch(60% 0 0);
+  --jenkins-border-color--subtle: oklch(50% 0 0);
+
+  // Header
+  --header-background: var(--background);
+  --header-border: var(--text-color);
+
+  // Cards
+  --card-background: oklch(15% 0 0);
+  --card-border-color: var(--text-color);
+
+  // Buttons
+  --button-background: oklch(30% 0 0);
+  --button-background--hover: oklch(40% 0 0);
+  --button-background--active: oklch(50% 0 0);
+
+  // Inputs
+  --input-color: oklch(15% 0 0);
+  --input-border: var(--text-color);
+  --input-border-hover: var(--text-color);
+
+  // Tables
+  --table-background: oklch(12% 0 0);
+  --table-body-background: var(--background);
+
+  // Links
+  --link-color: oklch(80% 0.3 256.91);
+
+  // Dialogs
+  --dialog-background: oklch(15% 0 0);
+
+  // Focus indicators - enhanced
+  --focus-input-border: var(--text-color);
+  --focus-input-glow: color-mix(in sRGB, var(--text-color) 40%, transparent);
+}
+
+// Blue accent theme
+:root[data-theme="blue"] {
+  --accent-color: oklch(55% 0.2308 256.91);
+  --link-color: var(--accent-color);
+  --primary-hover: var(--accent-color);
+  --primary-active: var(--accent-color);
+  --weather-icon-color: var(--accent-color);
+  --focus-input-border: var(--accent-color);
+  --focus-input-glow: color-mix(in sRGB, var(--accent-color) 15%, transparent);
+}
+
+// Green accent theme
+:root[data-theme="green"] {
+  --accent-color: oklch(70% 0.2155 150);
+  --link-color: var(--accent-color);
+  --primary-hover: var(--accent-color);
+  --primary-active: var(--accent-color);
+  --weather-icon-color: var(--accent-color);
+  --focus-input-border: var(--accent-color);
+  --focus-input-glow: color-mix(in sRGB, var(--accent-color) 15%, transparent);
+}

@@ -154,6 +154,13 @@
       padding: 0.625rem;
       border-radius: 0.5rem;
       color: var(--text-color) !important;
+      text-align: left;
+      width: 100%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
 
       &--hover {
         &::before {
@@ -192,6 +199,27 @@
         width: 16px;
         height: 16px;
         opacity: 0.5;
+      }
+
+      &__checkmark {
+        position: absolute;
+        top: calc(50% - 8px);
+        right: 12.5px;
+        width: 16px;
+        height: 16px;
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      &--active {
+        font-weight: var(--font-bold-weight);
       }
     }
   }

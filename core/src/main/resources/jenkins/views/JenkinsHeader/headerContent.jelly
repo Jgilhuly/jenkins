@@ -13,6 +13,15 @@
       </div>
     </div>
 
+    <!-- Render ManageJenkinsAction directly in header, before actions div -->
+    <j:set var="allActions" value="${it.actions}"/>
+    <j:forEach var="action" items="${allActions}">
+      <j:if test="${action.class.name == 'hudson.model.ManageJenkinsAction'}">
+        <j:set var="isCurrent" value="${h.hyperlinkMatchesCurrentPage(action.urlName)}" />
+        <h:primaryAction action="${action}" isCurrent="${isCurrent}"/>
+      </j:if>
+    </j:forEach>
+
     <h:actions />
   </header>
 

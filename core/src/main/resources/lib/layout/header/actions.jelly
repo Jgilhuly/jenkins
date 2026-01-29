@@ -5,7 +5,7 @@
 
     <j:set var="allActions" value="${it.actions}"/>
 
-    <!--  first render all primary actions (except the user login )-->
+    <!--  first render all primary actions (except the user login and ManageJenkinsAction)-->
     <j:forEach var="action" items="${allActions}">
       <j:set var="isCurrent" value="${h.hyperlinkMatchesCurrentPage(action.urlName)}" />
       <j:set var="isPrimary" value="${h.showInPrimaryHeader(action)}"/>
@@ -13,7 +13,10 @@
       <j:if test="${isCurrent or isPrimary}">
         <!-- do not show the user avatar -->
         <j:if test="${action.class.name != 'jenkins.model.navigation.UserAction'}">
-          <h:primaryAction action="${action}" isCurrent="${isCurrent}"/>
+          <!-- do not show ManageJenkinsAction here - it's rendered directly in headerContent.jelly -->
+          <j:if test="${action.class.name != 'hudson.model.ManageJenkinsAction'}">
+            <h:primaryAction action="${action}" isCurrent="${isCurrent}"/>
+          </j:if>
         </j:if>
       </j:if>
     </j:forEach>
